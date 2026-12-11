@@ -152,15 +152,16 @@ def locate(a: argparse.Namespace) -> tuple[Path, str]:
 # The .jsonl layout is Claude Code's internal format; skip anything unrecognised rather than fail.
 
 def user_text(entry: dict) -> str | None:
-    """A real prompt the user typed, or None for tool results, hook feedback and command noise."""
-    if entry.get("isMeta") or entry.get("isSidechain"):
+    """A real prompt the user typed, or None for tool results, hook feedback, command noise,
+    background-task notifications and compaction summaries."""
+    if entry.get("isMeta") or entry.get("isSidechain") or entry.get("isCompactSummary"):
         return None
     c = (entry.get("message") or {}).get("content")
     if isinstance(c, list):
         if any(isinstance(b, dict) and b.get("type") == "tool_result" for b in c):
             return None
         c = " ".join(b.get("text", "") for b in c if isinstance(b, dict) and b.get("type") == "text")
-    if not isinstance(c, str) or not c.strip() or c.startswith("<local-command"):
+    if not isinstance(c, str) or not c.strip() or c.startswith(("<local-command", "<task-notification")):
         return None
     m = re.search(r"<command-name>(/[\w:-]+)</command-name>", c)
     if m:

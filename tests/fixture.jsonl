@@ -3,7 +3,10 @@
 {"type":"user","message":{"role":"user","content":"fix the port check for IPv6"}}
 {"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Looking at the preflight script."},{"type":"tool_use","id":"t1","name":"Bash","input":{"command":"ls"}}]}}
 {"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t1","content":"ok"}]}}
+{"type":"user","isCompactSummary":true,"isVisibleInTranscriptOnly":true,"message":{"role":"user","content":"This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.\n\nSummary:\n1. Primary Request and Intent: fix the port check"}}
 {"type":"assistant","message":{"role":"assistant","content":[{"type":"thinking","thinking":"..."},{"type":"text","text":"Fixed. See `preflight.sh` and https://example.com/pr/1.\n```\ncode here\n```"}]}}
+{"type":"user","origin":{"kind":"task-notification"},"message":{"role":"user","content":"<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n<summary>Background command \"npm test\" completed (exit code 0)</summary>\n</task-notification>"}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"The background test run passed too."}]}}
 {"type":"user","isMeta":true,"message":{"role":"user","content":"Stop hook feedback: ignore"}}
 {"type":"user","message":{"role":"user","content":"<command-message>digest</command-message>\n<command-name>/digest</command-name>"}}
 {"type":"assistant","isSidechain":true,"message":{"role":"assistant","content":[{"type":"text","text":"subagent noise"}]}}
