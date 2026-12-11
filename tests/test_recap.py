@@ -18,6 +18,9 @@ class Turns(unittest.TestCase):
         self.assertTrue(self.pairs[0][1].startswith("Fixed."))
         self.assertNotIn("Looking at", self.pairs[0][1])
 
+    def test_task_notification_and_compact_summary_continue_the_turn(self):
+        self.assertTrue(self.pairs[0][1].endswith("The background test run passed too."))
+
     def test_sidechain_and_garbage_lines_ignored(self):
         self.assertEqual(self.pairs[1][1], "Digest is ready.")
 
